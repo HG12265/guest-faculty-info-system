@@ -7,6 +7,7 @@
     "start": "node src/index.js",
     "db:init": "node scripts/init.js",
     "db:seed": "node scripts/seed.js",
+    "db:clean": "node scripts/clean.js",
     "test": "node --test"
   },
   "dependencies": {
