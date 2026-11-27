@@ -1,0 +1,17 @@
+{
+  "name": "gf-ims",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20.19"},
+  "workspaces": ["client", "server", "shared"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "typecheck": "npm run typecheck -w client",
+    "start": "npm start -w server",
+    "db:init": "npm run db:init -w server",
+    "db:seed": "npm run db:seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {"concurrently": "^9.2.1"}
+}
