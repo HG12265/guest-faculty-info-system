@@ -21,7 +21,11 @@ export function createApp({ logger = true } = {}) {
       upgradeInsecureRequests: config.production ? [] : null,
     } },
   }));
-  app.use(cors({ origin: config.origin, methods: ['GET', 'POST', 'PUT', 'DELETE'], allowedHeaders: ['Authorization', 'Content-Type'] }));
+  app.use(cors({
+    origin: config.production ? (origin, cb) => cb(null, true) : config.origin,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Authorization', 'Content-Type']
+  }));
   if (logger) app.use(morgan(':method :url :status :response-time ms'));
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use('/api', express.json({ limit: '3mb' }));
