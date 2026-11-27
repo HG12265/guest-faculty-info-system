@@ -8,7 +8,7 @@
     "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
     "typecheck": "npm run typecheck -w client",
-    "start": "npm start -w server",
+    "start": "node app.js",
     "db:init": "npm run db:init -w server",
     "db:seed": "npm run db:seed -w server",
     "db:clean": "npm run db:clean -w server",
