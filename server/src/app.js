@@ -13,7 +13,9 @@ import { errorHandler } from './middleware/http.js';
 export function createApp({ logger = true } = {}) {
   const app = express();
   app.disable('x-powered-by');
-  if (process.env.TRUST_PROXY_HOPS) app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS));
+  if (process.env.TRUST_PROXY_HOPS || config.production) {
+    app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+  }
   app.use(helmet({
     contentSecurityPolicy: { directives: {
       imgSrc: ["'self'", 'data:', 'blob:'],
@@ -21,7 +23,11 @@ export function createApp({ logger = true } = {}) {
       upgradeInsecureRequests: config.production ? [] : null,
     } },
   }));
-  app.use(cors({ origin: config.origin, methods: ['GET', 'POST', 'PUT', 'DELETE'], allowedHeaders: ['Authorization', 'Content-Type'] }));
+  app.use(cors({
+    origin: config.production ? true : config.origin,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+  }));
   if (logger) app.use(morgan(':method :url :status :response-time ms'));
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use('/api', express.json({ limit: '3mb' }));

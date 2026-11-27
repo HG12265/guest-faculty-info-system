@@ -6,7 +6,7 @@ export const root = fileURLToPath(new URL('../../', import.meta.url));
 dotenv({ path: path.join(root, '.env'), quiet: true });
 
 export const config = {
-  port: Number(process.env.PORT || 4000),
+  port: /^\d+$/.test(String(process.env.PORT || '')) ? Number(process.env.PORT) : (process.env.PORT || 4000),
   origin: process.env.APP_ORIGIN || 'http://localhost:5173',
   appUrl: process.env.APP_URL || process.env.APP_ORIGIN || 'http://localhost:5173',
   university: process.env.UNIVERSITY_NAME || 'University Academic Affairs',
