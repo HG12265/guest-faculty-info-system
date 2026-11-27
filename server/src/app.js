@@ -23,21 +23,28 @@ export function createApp({ logger = true } = {}) {
   }));
   app.use(cors({ origin: config.origin, methods: ['GET', 'POST', 'PUT', 'DELETE'], allowedHeaders: ['Authorization', 'Content-Type'] }));
   if (logger) app.use(morgan(':method :url :status :response-time ms'));
-  app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
-  app.use('/api', express.json({ limit: '3mb' }));
-  app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
-  app.get('/api/config', (req, res) => res.json({ university: config.university }));
-  app.use('/api/auth', auth);
-  app.use('/api/admin', admin);
-  app.use('/api/faculty', faculty);
-  app.use('/api/public', publicRoutes);
-  app.use('/api', (req, res) => res.status(404).json({ message: 'Endpoint not found.' }));
+  const api = express.Router();
+  api.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  api.use(express.json({ limit: '3mb' }));
+  api.get('/health', (req, res) => res.json({ status: 'ok' }));
+  api.get('/config', (req, res) => res.json({ university: config.university }));
+  api.use('/auth', auth);
+  api.use('/admin', admin);
+  api.use('/faculty', faculty);
+  api.use('/public', publicRoutes);
+  api.use((req, res) => res.status(404).json({ message: 'Endpoint not found.' }));
+
+  app.use('/api', api);
+  app.use('/guestfaculty/api', api);
 
   const web = path.join(root, 'client/dist');
   if (fs.existsSync(path.join(web, 'index.html'))) {
-    app.use('/assets', express.static(path.join(web, 'assets'), { maxAge: '1y', immutable: true }));
+    const assetsDir = path.join(web, 'assets');
+    app.use('/assets', express.static(assetsDir, { maxAge: '1y', immutable: true }));
+    app.use('/guestfaculty/assets', express.static(assetsDir, { maxAge: '1y', immutable: true }));
     app.use(express.static(web, { index: false }));
-    app.get('/{*path}', (req, res) => res.sendFile(path.join(web, 'index.html')));
+    app.use('/guestfaculty', express.static(web, { index: false }));
+    app.get(['/guestfaculty', '/guestfaculty/{*path}', '/{*path}'], (req, res) => res.sendFile(path.join(web, 'index.html')));
   }
   app.use(errorHandler);
   return app;

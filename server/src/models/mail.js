@@ -25,7 +25,7 @@ export async function emailCredentials({ email, name, temporary, reset = false }
       text: [
         `Hello ${name},`, '',
         reset ? 'Your GF-IMS password has been reset.' : 'Your guest faculty account is ready.',
-        `Sign in: ${new URL('/auth/login', config.appUrl).href}`,
+        `Sign in: ${new URL(config.appUrl.replace(/\/+$/, '') + '/auth/login').href}`,
         `Email: ${email}`,
         `Temporary password: ${temporary}`, '',
         'You will be asked to choose a new password after signing in.',

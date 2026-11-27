@@ -15,6 +15,9 @@ export const queryClient = new QueryClient({
 
 type RequestOptions = Omit<RequestInit, 'body'> & { body?: unknown; blob?: boolean; public?: boolean };
 
+export const apiBase = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/api`;
+export const apiUrl = (path: string) => `${apiBase}${path.startsWith('/') ? '' : '/'}${path}`;
+
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { body, blob, public: isPublic, ...request } = options;
   const session = useSession.getState().session;
@@ -23,7 +26,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   if (body !== undefined && !(body instanceof FormData)) headers.set('Content-Type', 'application/json');
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(apiUrl(path), {
       ...request, headers, body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
@@ -45,8 +48,10 @@ export function logout() {
 }
 
 export function useUniversity() {
-  return useQuery({ queryKey: ['branding'], queryFn: ({ signal }) => api<{ university: string }>('/config', { public: true, signal }),
-    staleTime: Infinity }).data?.university ?? 'University Academic Affairs';
+  return useQuery({
+    queryKey: ['branding'], queryFn: ({ signal }) => api<{ university: string }>('/config', { public: true, signal }),
+    staleTime: Infinity
+  }).data?.university ?? 'University Academic Affairs';
 }
 
 export const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'The request could not be completed.';

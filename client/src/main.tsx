@@ -49,13 +49,16 @@ function App() {
       </Route>
     </Route>
     <Route path="/guest-faculty/profile" element={<PublicProfile />} />
+    <Route path="/profile" element={<PublicProfile />} />
     <Route path="*" element={<main className="auth-standalone"><Brand /><Empty title="Page not found" message="This portal page is unavailable."
       action={<Link className="btn btn-primary" to="/">Return to portal</Link>} /></main>} />
   </Routes>;
 }
 
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || undefined;
+
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><QueryClientProvider client={queryClient}><BrowserRouter><Suspense fallback={<Loading text="Opening portal…" />}><App /></Suspense>
+  <StrictMode><QueryClientProvider client={queryClient}><BrowserRouter basename={basename}><Suspense fallback={<Loading text="Opening portal…" />}><App /></Suspense>
     <Toaster position="top-right" richColors closeButton />
   </BrowserRouter></QueryClientProvider></StrictMode>,
 );
