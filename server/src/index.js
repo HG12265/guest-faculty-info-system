@@ -15,7 +15,7 @@ try {
   process.exit(1);
 }
 
-const server = createApp().listen(config.port, () => console.log(`GF-IMS listening on ${config.port}`));
+const server = createApp().listen(config.port, () => console.log(`GF-IMS listening on port ${config.port}`));
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => server.close(async () => { await pool.end(); process.exit(0); }));
 }
