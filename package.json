@@ -12,6 +12,7 @@
     "db:init": "npm run db:init -w server",
     "db:seed": "npm run db:seed -w server",
     "db:clean": "npm run db:clean -w server",
+    "package": "npm run build && powershell -ExecutionPolicy Bypass -File create_deploy_zip.ps1"
     "test": "npm test -w server"
   },
   "devDependencies": {"concurrently": "^9.2.1"}

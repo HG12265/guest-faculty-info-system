@@ -5,3 +5,5 @@ server/uploads/
 .env.*
 !.env.example
 *.log
+*.zip
+deploy_staging/
