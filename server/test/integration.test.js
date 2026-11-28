@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { randomBytes } from 'node:crypto';
 import test from 'node:test';
 import sharp from 'sharp';
-import { modules } from '@gf-ims/shared';
+import { modules } from '../src/shared.js';
 import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
 import { pool, query } from '../src/models/db.js';

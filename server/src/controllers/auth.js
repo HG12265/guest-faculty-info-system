@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
-import { loginSchema, passwordSchema } from '@gf-ims/shared';
+import { loginSchema, passwordSchema } from '../shared.js';
 import { query, update } from '../models/db.js';
 import { ADMIN, sessionUser, signSession } from '../middleware/auth.js';
 import { HttpError, validate } from '../middleware/http.js';

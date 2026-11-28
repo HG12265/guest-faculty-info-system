@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { departmentSchema, facultyCreateSchema, modules, passwordSchema, webpageFields } from '@gf-ims/shared';
+import { departmentSchema, facultyCreateSchema, modules, passwordSchema, webpageFields } from '../shared.js';
 import { insert, query, transaction, update } from '../models/db.js';
 import { directoryFields, facultyTable, readPublicProfile } from '../models/faculty.js';
 import { emailCredentials } from '../models/mail.js';

@@ -15,7 +15,6 @@
     "test": "npm test -w server"
   },
   "dependencies": {
-    "@gf-ims/shared": "file:./shared",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
