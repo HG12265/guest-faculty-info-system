@@ -1,4 +1,4 @@
-import { modules, webpageFields } from '@gf-ims/shared';
+import { modules, webpageFields } from '../../../shared/index.js';
 import { query, transaction } from './db.js';
 import { HttpError } from '../middleware/http.js';
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { makeSchema, moduleSchemas, profileFields, webpageFields } from '@gf-ims/shared';
+import { makeSchema, moduleSchemas, profileFields, webpageFields } from '../../../shared/index.js';
 import { insert, query, transaction, update } from '../models/db.js';
 import { directoryFields, facultyTable, listRecords, moduleFor, readPublicProfile, readWebpages } from '../models/faculty.js';
 import { filePath, removeFile, requireFile, sendFile, storeFile } from '../models/files.js';

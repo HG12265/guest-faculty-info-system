@@ -2,17 +2,15 @@
   "name": "gf-ims",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=20.19"},
-  "workspaces": ["client", "server", "shared"],
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
-    "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
-    "typecheck": "npm run typecheck -w client",
     "start": "node app.js",
-    "db:init": "npm run db:init -w server",
-    "db:seed": "npm run db:seed -w server",
-    "db:clean": "npm run db:clean -w server",
-    "test": "npm test -w server"
+    "dev": "node app.js",
+    "db:init": "node server/scripts/init.js",
+    "db:seed": "node server/scripts/seed.js",
+    "db:clean": "node server/scripts/clean.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -28,6 +26,5 @@
     "nodemailer": "^10.6.1",
     "sharp": "^0.35.5",
     "zod": "^4.6.7"
-  },
-  "devDependencies": {"concurrently": "^9.2.1"}
+  }
 }
