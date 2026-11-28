@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import bcrypt from 'bcryptjs';
-import { loginSchema, passwordSchema } from '../../shared/index.js';
+import { loginSchema, passwordSchema } from '@gf-ims/shared';
 import mysql from 'mysql2/promise';
 import { config } from '../src/config.js';
 

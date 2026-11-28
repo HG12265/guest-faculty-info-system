@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { passwordSchema } from '../../shared/index.js';
+import { passwordSchema } from '@gf-ims/shared';
 import { insert, pool, query, transaction, update } from '../src/models/db.js';
 
 const demoPassword = passwordSchema.parse(process.env.DEMO_FACULTY_PASSWORD);
