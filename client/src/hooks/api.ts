@@ -13,6 +13,9 @@ export const queryClient = new QueryClient({
   },
 });
 
+export const apiBase = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+export const apiUrl = (path: string) => `${apiBase}/api${path.startsWith('/') ? path : `/${path}`}`;
+
 type RequestOptions = Omit<RequestInit, 'body'> & { body?: unknown; blob?: boolean; public?: boolean };
 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -23,7 +26,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   if (body !== undefined && !(body instanceof FormData)) headers.set('Content-Type', 'application/json');
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(apiUrl(path), {
       ...request, headers, body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
