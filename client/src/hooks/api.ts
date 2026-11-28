@@ -15,6 +15,8 @@ export const queryClient = new QueryClient({
 
 type RequestOptions = Omit<RequestInit, 'body'> & { body?: unknown; blob?: boolean; public?: boolean };
 
+export const apiBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api`;
+
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { body, blob, public: isPublic, ...request } = options;
   const session = useSession.getState().session;
@@ -23,7 +25,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   if (body !== undefined && !(body instanceof FormData)) headers.set('Content-Type', 'application/json');
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${apiBase}${path}`, {
       ...request, headers, body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {

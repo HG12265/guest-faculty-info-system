@@ -9,6 +9,7 @@ export const config = {
   port: Number(process.env.PORT || 4000),
   origin: process.env.APP_ORIGIN || 'http://localhost:5173',
   appUrl: process.env.APP_URL || process.env.APP_ORIGIN || 'http://localhost:5173',
+  basePath: (process.env.APP_BASE_PATH || 'guestfaculty').replace(/^\/|\/$/g, ''),
   university: process.env.UNIVERSITY_NAME || 'University Academic Affairs',
   production: process.env.NODE_ENV === 'production',
   jwtSecret: process.env.JWT_SECRET,

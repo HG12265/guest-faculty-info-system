@@ -4,7 +4,7 @@ import * as Alert from '@radix-ui/react-alert-dialog';
 import { ArrowDownUp, ChevronLeft, ChevronRight, CircleAlert, FileText, Landmark, LoaderCircle, Search, X } from 'lucide-react';
 import { flexRender, type Table } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
-import { api } from '../hooks/api';
+import { api, apiBase } from '../hooks/api';
 
 export function Brand({ small = false }: { small?: boolean }) {
   return <div className={`brand ${small ? 'brand-small' : ''}`}>
@@ -123,7 +123,7 @@ export function Avatar({ name, path, authenticated = false, size = 'medium' }: {
     return () => URL.revokeObjectURL(next);
   }, [image.data]);
   useEffect(() => setFailed(false), [path, url]);
-  const source = authenticated ? url : path ? `/api${path}` : undefined;
+  const source = authenticated ? url : path ? `${apiBase}${path}` : undefined;
   const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase() || 'GF';
   return <span className={`avatar avatar-${size}`}>{source && !failed ? <img src={source} alt="" onError={() => setFailed(true)} /> : initials}</span>;
 }

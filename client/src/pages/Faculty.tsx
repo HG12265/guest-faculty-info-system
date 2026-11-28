@@ -46,7 +46,7 @@ export function Profile() {
   if (state.isError) return <ErrorPanel message={errorMessage(state.error)} onRetry={() => void state.refetch()} />;
   const profile = state.data;
   const name = fullName(profile);
-  const url = `/guest-faculty/profile?id=${profile.id}`;
+  const url = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/guest-faculty/profile?id=${profile.id}`;
   async function save(values: Record<string, unknown>) {
     const updated = await api<FacultyProfile>('/faculty/profile', { method: 'PUT', body: values });
     queryClient.setQueryData(['profile'], updated);
