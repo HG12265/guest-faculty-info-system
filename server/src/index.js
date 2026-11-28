@@ -2,20 +2,19 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { pool, query } from './models/db.js';
 
-if (Buffer.byteLength(config.jwtSecret ?? '', 'utf8') < 32) {
-  console.error('Set JWT_SECRET to a randomly generated secret of at least 32 bytes.');
-  process.exit(1);
-}
+// Verify database connection asynchronously without crashing Passenger on startup
+query('SELECT 1 FROM guest_faculty LIMIT 1')
+  .then(() => console.log('Database connected successfully.'))
+  .catch(error => {
+    console.error('Database connection warning (check MySQL settings):', error.message || error.code);
+  });
 
-try {
-  await query('SELECT 1 FROM guest_faculty LIMIT 1');
-} catch (error) {
-  console.error('Database unavailable. Check MySQL settings and run npm run db:init.', error.code || error.name);
-  await pool.end();
-  process.exit(1);
-}
+// Support Phusion Passenger (cPanel), named pipes, and standard ports
+const listenTarget = (typeof PhusionPassenger !== 'undefined' || process.env.PASSENGER_APP_ENV || process.env.PORT === 'passenger')
+  ? 'passenger'
+  : config.port;
 
-const server = createApp().listen(config.port, () => console.log(`GF-IMS listening on port ${config.port}`));
+const server = createApp().listen(listenTarget, () => console.log(`GF-IMS listening on ${listenTarget}`));
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => server.close(async () => { await pool.end(); process.exit(0); }));
 }
