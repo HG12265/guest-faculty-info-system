@@ -1,7 +1,6 @@
 {
   "name": "gf-ims",
   "private": true,
-  "type": "module",
   "engines": {"node": ">=20.19"},
   "workspaces": ["client", "server", "shared"],
   "scripts": {
