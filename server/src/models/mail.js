@@ -19,15 +19,13 @@ const transport = SMTP_HOST && SMTP_FROM ? nodemailer.createTransport({
 export async function emailCredentials({ email, name, temporary, reset = false }) {
   if (!transport) return 'unconfigured';
   try {
-    const base = config.appUrl.endsWith('/') ? config.appUrl : config.appUrl + '/';
-    const loginUrl = new URL('auth/login', base).href;
     const result = await transport.sendMail({
       from: SMTP_FROM, to: { address: email, name },
       subject: reset ? 'GF-IMS temporary password reset' : 'Your GF-IMS faculty account',
       text: [
         `Hello ${name},`, '',
         reset ? 'Your GF-IMS password has been reset.' : 'Your guest faculty account is ready.',
-        `Sign in: ${loginUrl}`,
+        `Sign in: ${new URL('/auth/login', config.appUrl).href}`,
         `Email: ${email}`,
         `Temporary password: ${temporary}`, '',
         'You will be asked to choose a new password after signing in.',

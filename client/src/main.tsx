@@ -55,7 +55,7 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><QueryClientProvider client={queryClient}><BrowserRouter basename={import.meta.env.BASE_URL}><Suspense fallback={<Loading text="Opening portal…" />}><App /></Suspense>
+  <StrictMode><QueryClientProvider client={queryClient}><BrowserRouter><Suspense fallback={<Loading text="Opening portal…" />}><App /></Suspense>
     <Toaster position="top-right" richColors closeButton />
   </BrowserRouter></QueryClientProvider></StrictMode>,
 );

@@ -10,8 +10,7 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "esModuleInterop": true,
-    "useDefineForClassFields": true,
-    "types": ["vite/client"]
+    "useDefineForClassFields": true
   },
   "include": ["src"]
 }
