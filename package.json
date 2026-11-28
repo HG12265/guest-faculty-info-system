@@ -12,8 +12,26 @@
     "db:init": "npm run db:init -w server",
     "db:seed": "npm run db:seed -w server",
     "db:clean": "npm run db:clean -w server",
-    "package": "npm run build && powershell -ExecutionPolicy Bypass -File create_deploy_zip.ps1"
+    "package": "npm run build && powershell -ExecutionPolicy Bypass -File create_deploy_zip.ps1",
     "test": "npm test -w server"
   },
-  "devDependencies": {"concurrently": "^9.2.1"}
+  "dependencies": {
+    "@gf-ims/shared": "file:./shared",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "mysql2": "^3.18.2",
+    "nodemailer": "^10.6.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }
